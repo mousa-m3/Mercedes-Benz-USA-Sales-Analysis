@@ -1,0 +1,150 @@
+{
+  "dataset": {
+    "name": "USA Mercedes-Benz Car Listings",
+    "filename": "usa_mercedes_benz_prices.csv",
+    "source": "Kaggle",
+    "format": "CSV",
+    "encoding": "UTF-8",
+    "separator": ",",
+    "project_file": "mercedes.pbix",
+    "tool": "Power BI Desktop"
+  },
+
+  "dimensions": {
+    "total_rows": 2429,
+    "total_columns": 5,
+    "unique_model_series": 15
+  },
+
+  "year_coverage": {
+    "earliest": 2014,
+    "latest": 2024
+  },
+
+  "columns": [
+    {
+      "name": "Name",
+      "type": "string",
+      "nullable": false,
+      "missing_rows": 0,
+      "description": "Full vehicle name including model year, brand, series, trim, and drivetrain",
+      "format": "YYYY Mercedes-Benz [Series] [Trim] [Drivetrain]",
+      "example": "2021 Mercedes-Benz A-Class A 220 4MATIC"
+    },
+    {
+      "name": "Mileage",
+      "type": "string",
+      "nullable": false,
+      "missing_rows": 0,
+      "description": "Odometer reading of the vehicle in miles",
+      "format": "##,### mi.",
+      "example": "29,636 mi.",
+      "stats": {
+        "min_miles": 100,
+        "max_miles": 194043,
+        "mean_miles": 20075,
+        "median_miles": 14013
+      }
+    },
+    {
+      "name": "Rating",
+      "type": "float",
+      "nullable": true,
+      "missing_rows": 294,
+      "description": "Customer satisfaction rating for the vehicle model",
+      "scale": "0.0 to 5.0",
+      "example": 4.7,
+      "stats": {
+        "min": 2.1,
+        "max": 5.0,
+        "mean": 4.53,
+        "std": 0.39
+      }
+    },
+    {
+      "name": "Review Count",
+      "type": "string",
+      "nullable": true,
+      "missing_rows": 31,
+      "description": "Number of customer reviews associated with the vehicle model",
+      "format": "#,###",
+      "example": "1,800"
+    },
+    {
+      "name": "Price",
+      "type": "string",
+      "nullable": false,
+      "missing_rows": 0,
+      "description": "Listing price of the vehicle in USD. One record contains 'Not Priced'.",
+      "format": "$##,###",
+      "example": "$30,900",
+      "stats": {
+        "min_usd": 8999,
+        "max_usd": 229918,
+        "mean_usd": 55994,
+        "median_usd": 46925,
+        "not_priced_count": 1
+      }
+    }
+  ],
+
+  "top_models": {
+    "AMG": 388,
+    "C-Class": 286,
+    "GLE": 275,
+    "GLB": 238,
+    "GLC": 231,
+    "E-Class": 184,
+    "GLA": 151,
+    "CLA": 142,
+    "GLS": 111,
+    "EQB": 101,
+    "S-Class": 57,
+    "A-Class": 53,
+    "EQS": 52,
+    "EQE": 51,
+    "CLS": 25
+  },
+
+  "listings_by_year": {
+    "2014": 1,
+    "2015": 3,
+    "2016": 17,
+    "2017": 16,
+    "2018": 32,
+    "2019": 103,
+    "2020": 343,
+    "2021": 534,
+    "2022": 262,
+    "2023": 925,
+    "2024": 193
+  },
+
+  "missing_values_summary": {
+    "Name": 0,
+    "Mileage": 0,
+    "Rating": 294,
+    "Review Count": 31,
+    "Price": 0
+  },
+
+  "data_cleaning_notes": [
+    "Price column contains '$' and ',' characters — strip before converting to numeric",
+    "One row has Price = 'Not Priced' — handle with errors='coerce' when casting to float",
+    "Mileage column contains ' mi.' suffix and commas — strip before converting to numeric",
+    "Review Count column contains commas — strip before converting to integer",
+    "Model year can be extracted from Name using regex: r'(20\\d{2}|19\\d{2})'",
+    "Model series can be extracted from Name using regex: r'Mercedes-Benz\\s+([\\w-]+)'"
+  ],
+
+  "use_cases": [
+    "Price trend analysis by model and year",
+    "Mileage vs. price correlation",
+    "Most popular Mercedes-Benz models in the US market",
+    "Customer rating analysis by model series",
+    "Electric vs. combustion model comparison (EQB, EQS, EQE vs rest)",
+    "Depreciation analysis using year and price"
+  ],
+
+  "license": "Dataset sourced from Kaggle. Refer to the original Kaggle dataset page for redistribution terms."
+}
